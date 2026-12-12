@@ -1,0 +1,407 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+	/* Begin PBXBuildFile section */
+		B70D607B7D5B5D55A0750763 /* BloxLauncherApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BAAEE00281D5822870231E1 /* BloxLauncherApp.swift */; };
+		7ADD755024DC52E6B5DEA66F /* BloxTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ACEE990C9015E9BA7E22519 /* BloxTheme.swift */; };
+		DA44712D78725A8FA598C5D0 /* Config.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3869D27B02505CFFB1B7C979 /* Config.swift */; };
+		76F69E838BB050A6A538CC5B /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = C4FC1EA1956750D19479FA85 /* Models.swift */; };
+		211216FED88455DDBD4023BA /* LauncherModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 428DC25447505291B6D4C26A /* LauncherModel.swift */; };
+		B392FF03FB5F579EB84E28A9 /* FirebaseAuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64E1D1A1A1DC5C57BC7EF04E /* FirebaseAuthService.swift */; };
+		71BFBE5B33DD59A789012205 /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46C8A34CD32D55A2A22D9455 /* KeychainService.swift */; };
+		57C82817F5575F818E1F1B76 /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62610B5BBD405B8497BBB897 /* SessionStore.swift */; };
+		5C6FD32A32CD50248A02A435 /* BloxStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86CDC24479AA5E3FAA5BE92F /* BloxStore.swift */; };
+		A0B06317BDD251B08DCE5480 /* LocalWebServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61C4FB1BFF1E51C78DC09615 /* LocalWebServer.swift */; };
+		B301146FF2A355628C36CA86 /* GoogleSignInService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2C63ACEB3E05BD9983D1E3A /* GoogleSignInService.swift */; };
+		7BAC8146E4EF52D29E8E1918 /* GoogleAuthWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5757F3B001F35E7FB010AE95 /* GoogleAuthWebView.swift */; };
+		ACD50B2FB1325343988FF4E8 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A17B28F0F054539BBECB37E2 /* ContentView.swift */; };
+		5CB4A71880915AB7A5418893 /* LoginView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 894CFF9329E15B0ABB0E2A7E /* LoginView.swift */; };
+		0D320AD6ADDA57239E94E4C2 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE5AA1BA5853539EA4FAACBC /* LibraryView.swift */; };
+		039F18D801AF5B07A83913A1 /* GameView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E667381CD8E5A58AA7823B7 /* GameView.swift */; };
+		71A442DA739A5FBEB3414EDE /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 837B46FD525D58FFACCA6A76 /* SettingsView.swift */; };
+		19F936AF420055F3B16F8E51 /* PrivacyPolicy.txt in Resources */ = {isa = PBXBuildFile; fileRef = 001793720EE25407A389F4E7 /* PrivacyPolicy.txt */; };
+		D5F94C2068EE5B89B2348082 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C39B95D633975E60B14163FB /* Assets.xcassets */; };
+	/* End PBXBuildFile section */
+
+	/* Begin PBXFileReference section */
+		7BAAEE00281D5822870231E1 /* BloxLauncherApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BloxLauncherApp.swift; sourceTree = "<group>"; };
+		2ACEE990C9015E9BA7E22519 /* BloxTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BloxTheme.swift; sourceTree = "<group>"; };
+		3869D27B02505CFFB1B7C979 /* Config.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Config.swift; sourceTree = "<group>"; };
+		C4FC1EA1956750D19479FA85 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		428DC25447505291B6D4C26A /* LauncherModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LauncherModel.swift; sourceTree = "<group>"; };
+		64E1D1A1A1DC5C57BC7EF04E /* FirebaseAuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/FirebaseAuthService.swift; sourceTree = "<group>"; };
+		46C8A34CD32D55A2A22D9455 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/KeychainService.swift; sourceTree = "<group>"; };
+		62610B5BBD405B8497BBB897 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/SessionStore.swift; sourceTree = "<group>"; };
+		86CDC24479AA5E3FAA5BE92F /* BloxStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/BloxStore.swift; sourceTree = "<group>"; };
+		61C4FB1BFF1E51C78DC09615 /* LocalWebServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/LocalWebServer.swift; sourceTree = "<group>"; };
+		D2C63ACEB3E05BD9983D1E3A /* GoogleSignInService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services/GoogleSignInService.swift; sourceTree = "<group>"; };
+		5757F3B001F35E7FB010AE95 /* GoogleAuthWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/GoogleAuthWebView.swift; sourceTree = "<group>"; };
+		A17B28F0F054539BBECB37E2 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/ContentView.swift; sourceTree = "<group>"; };
+		894CFF9329E15B0ABB0E2A7E /* LoginView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/LoginView.swift; sourceTree = "<group>"; };
+		DE5AA1BA5853539EA4FAACBC /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/LibraryView.swift; sourceTree = "<group>"; };
+		8E667381CD8E5A58AA7823B7 /* GameView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/GameView.swift; sourceTree = "<group>"; };
+		837B46FD525D58FFACCA6A76 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views/SettingsView.swift; sourceTree = "<group>"; };
+		001793720EE25407A389F4E7 /* PrivacyPolicy.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = PrivacyPolicy.txt; sourceTree = "<group>"; };
+		C39B95D633975E60B14163FB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		DF741A8BE0EC587BA48A0B94 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		1B99F1ED0CCD59068B92A77B /* BloxLauncher.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BloxLauncher.app; sourceTree = BUILT_PRODUCTS_DIR; };
+	/* End PBXFileReference section */
+
+	/* Begin PBXFrameworksBuildPhase section */
+		2D06990B666A5DD2B563F7BE /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+	/* End PBXFrameworksBuildPhase section */
+
+	/* Begin PBXGroup section */
+		AC7252E04B305218AC05AC03 /* BloxLauncher */ = {
+			isa = PBXGroup;
+			children = (
+				7BAAEE00281D5822870231E1 /* BloxLauncherApp.swift */,
+				2ACEE990C9015E9BA7E22519 /* BloxTheme.swift */,
+				3869D27B02505CFFB1B7C979 /* Config.swift */,
+				C4FC1EA1956750D19479FA85 /* Models.swift */,
+				428DC25447505291B6D4C26A /* LauncherModel.swift */,
+				DF741A8BE0EC587BA48A0B94 /* Info.plist */,
+				001793720EE25407A389F4E7 /* PrivacyPolicy.txt */,
+				C39B95D633975E60B14163FB /* Assets.xcassets */,
+				33DFF243E7DB5DB79A72DC6C /* Services */,
+				D953CDADA3D1507EB85A8932 /* Views */,
+			);
+			path = BloxLauncher;
+			sourceTree = "<group>";
+		};
+		33DFF243E7DB5DB79A72DC6C /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				64E1D1A1A1DC5C57BC7EF04E /* FirebaseAuthService.swift */,
+				46C8A34CD32D55A2A22D9455 /* KeychainService.swift */,
+				62610B5BBD405B8497BBB897 /* SessionStore.swift */,
+				86CDC24479AA5E3FAA5BE92F /* BloxStore.swift */,
+				61C4FB1BFF1E51C78DC09615 /* LocalWebServer.swift */,
+				D2C63ACEB3E05BD9983D1E3A /* GoogleSignInService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		D953CDADA3D1507EB85A8932 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				5757F3B001F35E7FB010AE95 /* GoogleAuthWebView.swift */,
+				A17B28F0F054539BBECB37E2 /* ContentView.swift */,
+				894CFF9329E15B0ABB0E2A7E /* LoginView.swift */,
+				DE5AA1BA5853539EA4FAACBC /* LibraryView.swift */,
+				8E667381CD8E5A58AA7823B7 /* GameView.swift */,
+				837B46FD525D58FFACCA6A76 /* SettingsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		C66AFDE888ED50B48B40289D = {
+			isa = PBXGroup;
+			children = (
+				AC7252E04B305218AC05AC03 /* BloxLauncher */,
+				B8D6A1AE143E599CBD0DAD40 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		B8D6A1AE143E599CBD0DAD40 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				1B99F1ED0CCD59068B92A77B /* BloxLauncher.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+	/* End PBXGroup section */
+
+	/* Begin PBXNativeTarget section */
+		5A0D937D052E58E8AF6186DA /* BloxLauncher */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 97CF2A1932475B5CB908E107 /* Build configuration list for PBXNativeTarget "BloxLauncher" */;
+			buildPhases = (
+				C3CF4B706B8F5086B2898E03 /* Sources */,
+				2D06990B666A5DD2B563F7BE /* Frameworks */,
+				83B1E3810A495217B5B37298 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = BloxLauncher;
+			productName = BloxLauncher;
+			productReference = 1B99F1ED0CCD59068B92A77B /* BloxLauncher.app */;
+			productType = "com.apple.product-type.application";
+		};
+	/* End PBXNativeTarget section */
+
+	/* Begin PBXProject section */
+		41D4BC4FB3245741A053AE02 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					5A0D937D052E58E8AF6186DA = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 8D45DE6534545DDF828558A2 /* Build configuration list for PBXProject "BloxLauncher" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C66AFDE888ED50B48B40289D;
+			productRefGroup = B8D6A1AE143E599CBD0DAD40 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				5A0D937D052E58E8AF6186DA /* BloxLauncher */,
+			);
+		};
+	/* End PBXProject section */
+
+	/* Begin PBXResourcesBuildPhase section */
+		83B1E3810A495217B5B37298 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				19F936AF420055F3B16F8E51 /* PrivacyPolicy.txt in Resources */,
+				D5F94C2068EE5B89B2348082 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+	/* End PBXResourcesBuildPhase section */
+
+	/* Begin PBXSourcesBuildPhase section */
+		C3CF4B706B8F5086B2898E03 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B70D607B7D5B5D55A0750763 /* BloxLauncherApp.swift in Sources */,
+				7ADD755024DC52E6B5DEA66F /* BloxTheme.swift in Sources */,
+				DA44712D78725A8FA598C5D0 /* Config.swift in Sources */,
+				76F69E838BB050A6A538CC5B /* Models.swift in Sources */,
+				211216FED88455DDBD4023BA /* LauncherModel.swift in Sources */,
+				B392FF03FB5F579EB84E28A9 /* FirebaseAuthService.swift in Sources */,
+				71BFBE5B33DD59A789012205 /* KeychainService.swift in Sources */,
+				57C82817F5575F818E1F1B76 /* SessionStore.swift in Sources */,
+				5C6FD32A32CD50248A02A435 /* BloxStore.swift in Sources */,
+				A0B06317BDD251B08DCE5480 /* LocalWebServer.swift in Sources */,
+				B301146FF2A355628C36CA86 /* GoogleSignInService.swift in Sources */,
+				7BAC8146E4EF52D29E8E1918 /* GoogleAuthWebView.swift in Sources */,
+				ACD50B2FB1325343988FF4E8 /* ContentView.swift in Sources */,
+				5CB4A71880915AB7A5418893 /* LoginView.swift in Sources */,
+				0D320AD6ADDA57239E94E4C2 /* LibraryView.swift in Sources */,
+				039F18D801AF5B07A83913A1 /* GameView.swift in Sources */,
+				71A442DA739A5FBEB3414EDE /* SettingsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+	/* End PBXSourcesBuildPhase section */
+
+	/* Begin XCBuildConfiguration section */
+		8C2B5915203C56E3B428DE7F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)");
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFS = "";
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		4705E962E3DB5CE5AB241869 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LOCALIZATION_PREFS = "";
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		7984459593785C298C49AA0F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BloxLauncher/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blox.launcher;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMBED_LIBRARIES_WITH_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				CODE_SIGN_IDENTITY = "-";
+			};
+			name = Debug;
+		};
+		6AF8AF3B6536506E922C2D2D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = BloxLauncher/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blox.launcher;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMBED_LIBRARIES_WITH_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+	/* End XCBuildConfiguration section */
+
+	/* Begin XCConfigurationList section */
+		8D45DE6534545DDF828558A2 /* Build configuration list for PBXProject "BloxLauncher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8C2B5915203C56E3B428DE7F /* Debug */,
+				4705E962E3DB5CE5AB241869 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		97CF2A1932475B5CB908E107 /* Build configuration list for PBXNativeTarget "BloxLauncher" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7984459593785C298C49AA0F /* Debug */,
+				6AF8AF3B6536506E922C2D2D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	/* End XCConfigurationList section */
+
+	};
+	rootObject = 41D4BC4FB3245741A053AE02 /* Project object */;
+}
