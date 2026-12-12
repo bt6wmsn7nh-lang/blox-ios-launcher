@@ -57,7 +57,7 @@ workflows:
           # still contains a complete, runnable .app — AltStore
           # signs it on install.
           xcodebuild archive \
-            -workspace BloxLauncher.xcworkspace \
+            -project BloxLauncher.xcodeproj \
             -scheme BloxLauncher \
             -configuration Release \
             -archivePath $CM_BUILD_DIR/BloxLauncher.xcarchive \
@@ -121,7 +121,7 @@ workflows:
       - name: Build signed archive
         script: |
           xcodebuild archive \
-            -workspace BloxLauncher.xcworkspace \
+            -project BloxLauncher.xcodeproj \
             -scheme BloxLauncher \
             -configuration Release \
             -archivePath $CM_BUILD_DIR/BloxLauncher.xcarchive
