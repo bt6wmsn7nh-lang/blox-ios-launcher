@@ -79,10 +79,10 @@ workflows:
           ls -lh BloxLauncher-unsigned.ipa
     artifacts:
       - BloxLauncher-unsigned.ipa
-    publishing:
-      # Nothing to publish: the .ipa is downloaded from the
-      # Codemagic build page and installed with AltStore.
-      # (No email, no Slack, no secrets.)
+    # No publishing section: the .ipa is downloaded from the
+    # Codemagic build page and installed with AltStore.
+    # (An empty `publishing:` key fails Codemagic validation —
+    # it must be an object, so the key is omitted entirely.)
 
   ios-appstore:
     name: Blox Launcher (App Store — signed, TestFlight / Store)
