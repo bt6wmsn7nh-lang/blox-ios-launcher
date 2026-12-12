@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Blox Launcher</title>
+<meta name="description" content="Blox Launcher for your home screen. Free.">
+<meta name="theme-color" content="#16161f">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Blox">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<style>
+:root{--bg:#16161f;--panel:#1f1f2b;--panel2:#262636;--text:#f4f4f8;--muted:#a7a7bb;--accent:#8b5cf6;--accent2:#3b82f6;--border:#34344a;--good:#34d399;--bad:#fb7185}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{min-height:100dvh;background:radial-gradient(900px 500px at 15% -10%,rgba(139,92,246,.35),transparent 60%),radial-gradient(800px 500px at 100% 0,rgba(59,130,246,.25),transparent 55%),var(--bg)}
+a{color:#c4b5fd}button{font:inherit;cursor:pointer}
+.app{display:flex;min-height:100dvh}
+.sidebar{display:none;width:230px;padding:22px 16px;border-right:1px solid var(--border);background:rgba(20,20,30,.72);backdrop-filter:blur(14px);position:sticky;top:0;height:100dvh}
+.logo{display:flex;align-items:center;gap:12px;font-weight:900;font-size:22px;letter-spacing:.02em;margin:4px 6px 22px}
+.logo img{width:44px;height:44px;border-radius:12px}
+.logo span{background:linear-gradient(90deg,#c4b5fd,#93c5fd);-webkit-background-clip:text;background-clip:text;color:transparent}
+.navbtn{display:flex;width:100%;align-items:center;gap:10px;padding:12px 14px;margin:4px 0;border:1px solid transparent;border-radius:14px;background:transparent;color:var(--muted);font-weight:700;text-align:left}
+.navbtn.active{background:linear-gradient(90deg,rgba(139,92,246,.35),rgba(59,130,246,.25));color:#fff;border-color:rgba(167,139,250,.45)}
+.main{flex:1;min-width:0;padding:calc(18px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));max-width:1060px;margin:0 auto;width:100%}
+.hero{padding:22px;border:1px solid var(--border);border-radius:24px;background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(59,130,246,.14)),var(--panel);box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.hero h1{margin:0 0 8px;font-size:clamp(30px,7vw,52px);line-height:1.02}
+.hero p{margin:0;color:var(--muted);font-size:16px;line-height:1.5;max-width:640px}
+.pill{display:inline-block;padding:5px 10px;border-radius:999px;background:rgba(52,211,153,.16);color:#6ee7b7;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.card{margin-top:16px;padding:18px;border:1px solid var(--border);border-radius:20px;background:rgba(31,31,43,.92)}
+.card h2{margin:0 0 8px;font-size:22px}.card p{color:var(--muted);line-height:1.55}
+.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
+.game{overflow:hidden;padding:0}
+.cover{height:150px;display:flex;align-items:flex-end;padding:18px;font-size:34px;font-weight:950;letter-spacing:.03em;color:white;text-shadow:0 3px 18px rgba(0,0,0,.45)}
+.cover.blox{background:linear-gradient(120deg,#312e81,#7c3aed 55%,#2563eb)}
+.cover.nite{background:linear-gradient(120deg,#3b1d5e,#8b4fa8 55%,#f59e0b)}
+.gamebody{padding:16px}.gamebody h3{margin:0 0 6px;font-size:22px}.gamebody p{margin:0 0 14px;color:var(--muted);line-height:1.5}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:0;border-radius:14px;padding:12px 16px;font-weight:850;color:white;background:linear-gradient(90deg,var(--accent),var(--accent2));text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--border)}
+.btn.danger{background:#3f1d2b;color:#fda4af;border:1px solid #6d243c}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(18,18,27,.92);backdrop-filter:blur(16px);border-top:1px solid var(--border)}
+.bottomnav button{border:0;background:transparent;color:var(--muted);border-radius:14px;padding:9px 4px;font-weight:800;font-size:12px}
+.bottomnav button.active{background:linear-gradient(90deg,rgba(139,92,246,.4),rgba(59,130,246,.3));color:white}
+.view{display:none}.view.active{display:block}
+label{display:block;font-weight:750;margin:14px 0 6px}
+input{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--border);background:#12121b;color:var(--text);font-size:16px}
+.notice{padding:13px 14px;border-radius:14px;background:#252538;border:1px solid var(--border);color:var(--muted);line-height:1.5}
+.error{color:#fda4af}.ok{color:#6ee7b7}.small{font-size:13px;color:var(--muted);line-height:1.5}
+.steps{margin:10px 0 0;padding-left:22px;color:var(--muted);line-height:1.75}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.swatch{width:42px;height:42px;border-radius:50%;border:3px solid transparent}.swatch.active{border-color:white}
+.hidden{display:none!important}
+@media(min-width:820px){.sidebar{display:block}.bottomnav{display:none}.main{padding:34px 30px 50px}.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="logo"><img src="icons/icon-192.png" alt=""><span>BLOX</span></div>
+    <button class="navbtn active" data-view="library">▦ Library</button>
+    <button class="navbtn" data-view="store">◈ Store</button>
+    <button class="navbtn" data-view="account">☺ Account</button>
+    <button class="navbtn" data-view="settings">⚙ Settings</button>
+    <p class="small" style="margin:22px 8px">Home-screen launcher<br>Version 1.0 · Free</p>
+  </aside>
+
+  <main class="main">
+    <section class="hero">
+      <span class="pill">Free · No PC needed</span>
+      <h1>Blox Launcher</h1>
+      <p>Your Blox games from your home screen. Blox and Bloxnite open online, full-screen, with nothing to pay and no cart.</p>
+    </section>
+
+    <section id="installGuide" class="card hidden" aria-live="polite">
+      <h2>Add Blox to your Home Screen</h2>
+      <div id="iosSteps">
+        <p>On iPhone or iPad in Safari:</p>
+        <ol class="steps">
+          <li>Tap the <strong>Share</strong> button.</li>
+          <li>Tap <strong>Add to Home Screen</strong>.</li>
+          <li>Tap <strong>Add</strong>. Open Blox from the new icon.</li>
+        </ol>
+      </div>
+      <div id="androidSteps" class="hidden">
+        <p>Install Blox Launcher as an app on this device.</p>
+        <button class="btn" id="installBtn">Install Blox Launcher</button>
+      </div>
+      <p class="small">This guide only appears here when you open this direct link. There is no iOS download popup on Blox.</p>
+    </section>
+
+    <section id="offlineCard" class="card hidden">
+      <h2>You are offline</h2>
+      <p>The launcher shell is saved on this device, but Blox and Bloxnite need internet to play. Reconnect, then try again.</p>
+      <button class="btn secondary" onclick="location.reload()">Try again</button>
+    </section>
+
+    <section id="view-library" class="view active">
+      <div class="card"><h2>Library</h2><p id="libraryEmpty" class="hidden">Your library is empty. Add a free game from the Store.</p><div id="libraryGrid" class="grid"></div></div>
+    </section>
+
+    <section id="view-store" class="view">
+      <div class="card"><h2>Store</h2><p>Everything here is free. The PC launcher's built-in mini-games are bundled in that app, so this home-screen Store only lists games that honestly play on the web.</p><div id="storeGrid" class="grid"></div>
+      <p style="margin-top:16px"><a class="btn secondary" href="https://bt6wmsn7nh-lang.github.io/blox/">Open Blox Discover for more games</a></p></div>
+    </section>
+
+    <section id="view-account" class="view">
+      <div class="card">
+        <h2>Account</h2>
+        <div id="signedOut">
+          <p>Sign in with your Blox email and password. Your sign-in token is stored only in this browser on this device.</p>
+          <form id="loginForm">
+            <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+            <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+            <p id="loginError" class="error" role="alert"></p>
+            <button class="btn" type="submit" id="loginBtn">Sign in</button>
+          </form>
+          <p class="small" style="margin-top:16px">Use Google sign-in? Google popups are unreliable inside home-screen web apps, so use the Blox site login instead:</p>
+          <a class="btn secondary" href="https://bt6wmsn7nh-lang.github.io/blox/">Open Blox site login</a>
+        </div>
+        <div id="twoFactor" class="hidden">
+          <p>This account has 2FA on. Enter the 6-digit code from your authenticator app.</p>
+          <form id="totpForm"><label for="totpCode">Authenticator code</label><input id="totpCode" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+          <p id="totpError" class="error" role="alert"></p><button class="btn" type="submit">Verify code</button></form>
+        </div>
+        <div id="signedIn" class="hidden">
+          <p class="ok">Signed in</p><h3 id="username" style="font-size:28px;margin:6px 0"></h3><p id="accountEmail"></p>
+          <p id="privateNote" class="notice hidden"></p>
+          <div class="row"><a class="btn" href="https://bt6wmsn7nh-lang.github.io/blox/">Play Blox</a><button class="btn danger" id="signOutBtn">Sign out</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <div class="card"><h2>Settings</h2>
+        <p>Accent colour</p><div class="swatches" id="swatches"></div>
+        <p class="small">Version 1.0 · Home-screen web app, not a native App Store app. Blox needs internet. iOS can clear saved web-app data if storage runs low.</p>
+        <div class="row">
+          <a class="btn secondary" href="https://bt6wmsn7nh-lang.github.io/blox/">Blox site</a>
+          <a class="btn secondary" href="https://github.com/bt6wmsn7nh-lang/blox-ios-launcher/blob/main/ALTSTORE-SETUP.md">AltStore guide</a>
+          <button class="btn danger" id="clearBtn">Clear launcher data & cache</button>
+        </div>
+        <p id="clearStatus" class="small"></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<nav class="bottomnav" aria-label="Launcher">
+  <button class="active" data-view="library">▦<br>Library</button>
+  <button data-view="store">◈<br>Store</button>
+  <button data-view="account">☺<br>Account</button>
+  <button data-view="settings">⚙<br>Settings</button>
+</nav>
+
+<script>
+"use strict";
+const FIREBASE_API_KEY = "AIzaSyDW9ldFmSiKIUZBcLt_BX79cXw9KwrkpgM";
+const FIREBASE_PROJECT = "blox-b273c";
+const GAMES = [
+  {id:"blox",name:"Blox",cover:"BLOX",cls:"blox",desc:"The full Blox platform — games, avatar, shop, friends and Studio. Opens online.",play:"https://bt6wmsn7nh-lang.github.io/blox/",fallback:"https://blox-topaz.vercel.app/"},
+  {id:"bloxnite",name:"Bloxnite",cover:"BLOXNITE",cls:"nite",desc:"Battle royale vs 99 bots. +100 V-Bucks per elimination, +1000 per win. Opens online.",play:"https://bt6wmsn7nh-lang.github.io/blox/bloxnite.html",fallback:"https://blox-topaz.vercel.app/bloxnite.html"}
+];
+const $ = s => document.querySelector(s);
+const params = new URLSearchParams(location.search);
+function storageGet(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}}
+function storageSet(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let library = storageGet("bloxPwaLibrary",["blox","bloxnite"]);
+if(!Array.isArray(library)) library=["blox","bloxnite"];
+function gameCard(g,inLibrary){
+  const el=document.createElement("article");el.className="card game";
+  el.innerHTML=`<div class="cover ${g.cls}">${g.cover}</div><div class="gamebody"><span class="pill">Free</span><h3>${g.name}</h3><p>${g.desc}</p><div class="row"><a class="btn" href="${g.play}">▶ Play</a><a class="btn secondary" href="${g.fallback}">Backup link</a><button class="btn secondary" data-toggle="${g.id}">${inLibrary?"Remove from Library":"＋ Add to Library"}</button></div></div>`;
+  return el;
+}
+function renderGames(){
+  const lg=$("#libraryGrid"),sg=$("#storeGrid");lg.innerHTML="";sg.innerHTML="";
+  const owned=GAMES.filter(g=>library.includes(g.id));
+  $("#libraryEmpty").classList.toggle("hidden",owned.length>0);
+  owned.forEach(g=>lg.appendChild(gameCard(g,true)));
+  GAMES.forEach(g=>sg.appendChild(gameCard(g,library.includes(g.id))));
+  document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=()=>{
+    const id=b.dataset.toggle;
+    library=library.includes(id)?library.filter(x=>x!==id):[...library,id];
+    storageSet("bloxPwaLibrary",library);renderGames();
+  });
+}
+function showView(name){
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
+  document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>showView(b.dataset.view));
+if(["library","store","account","settings"].includes(params.get("tab"))) showView(params.get("tab"));
+renderGames();
+
+const standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+const isSafari = /Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS/.test(navigator.userAgent);
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;if(!standalone){$("#installGuide").classList.remove("hidden");$("#iosSteps").classList.add("hidden");$("#androidSteps").classList.remove("hidden")}});
+if((isIOS && isSafari && !standalone) || params.get("install")==="show") $("#installGuide").classList.remove("hidden");
+$("#installBtn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("#installGuide").classList.add("hidden")};
+function updateOnline(){$("#offlineCard").classList.toggle("hidden",navigator.onLine)}
+window.addEventListener("online",updateOnline);window.addEventListener("offline",updateOnline);updateOnline();
+
+const ACCENTS=[["#8b5cf6","#3b82f6"],["#ec4899","#8b5cf6"],["#22c55e","#14b8a6"],["#f59e0b","#ef4444"],["#06b6d4","#3b82f6"]];
+function applyAccent(i){const a=ACCENTS[i]||ACCENTS[0];document.documentElement.style.setProperty("--accent",a[0]);document.documentElement.style.setProperty("--accent2",a[1]);document.querySelectorAll(".swatch").forEach((s,j)=>s.classList.toggle("active",j===i));storageSet("bloxPwaAccent",i)}
+ACCENTS.forEach((a,i)=>{const b=document.createElement("button");b.className="swatch";b.style.background=`linear-gradient(135deg,${a[0]},${a[1]})`;b.setAttribute("aria-label","Accent "+(i+1));b.onclick=()=>applyAccent(i);$("#swatches").appendChild(b)});
+applyAccent(Number(storageGet("bloxPwaAccent",0))||0);
+$("#clearBtn").onclick=async()=>{
+  try{localStorage.removeItem("bloxPwaLibrary");localStorage.removeItem("bloxPwaAccent");localStorage.removeItem("bloxPwaAuth");}catch(e){}
+  if("caches" in window){const keys=await caches.keys();await Promise.all(keys.map(k=>caches.delete(k)))}
+  $("#clearStatus").textContent="Launcher data and cache cleared. Reloading…";setTimeout(()=>location.reload(),600);
+};
+
+let pendingAuth=null,pendingProfile=null;
+function fieldValue(f){if(!f)return undefined;if("stringValue" in f)return f.stringValue;if("booleanValue" in f)return f.booleanValue;if("integerValue" in f)return Number(f.integerValue);return undefined}
+async function firestoreDoc(path,token){
+  const r=await fetch(`https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT}/databases/(default)/documents/${path}`,{headers:{Authorization:"Bearer "+token}});
+  if(!r.ok){const e=new Error("Firestore "+r.status);e.status=r.status;throw e}
+  return r.json();
+}
+async function refreshAuth(auth){
+  if(!auth||!auth.refreshToken)return auth;
+  if(auth.expiresAt && Date.now()<auth.expiresAt-60000)return auth;
+  const r=await fetch(`https://securetoken.googleapis.com/v1/token?key=${FIREBASE_API_KEY}`,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({grant_type:"refresh_token",refresh_token:auth.refreshToken})});
+  if(!r.ok)throw new Error("Session expired. Sign in again.");
+  const d=await r.json();
+  return {...auth,idToken:d.id_token,refreshToken:d.refresh_token,uid:d.user_id,expiresAt:Date.now()+Number(d.expires_in||3600)*1000};
+}
+function showSignedIn(auth,profile,note){
+  $("#signedOut").classList.add("hidden");$("#twoFactor").classList.add("hidden");$("#signedIn").classList.remove("hidden");
+  $("#username").textContent=(profile&&profile.username)||auth.displayName||"Blox player";
+  $("#accountEmail").textContent=auth.email||"";
+  const n=$("#privateNote");n.textContent=note||"";n.classList.toggle("hidden",!note);
+}
+async function finishSignIn(auth){
+  auth=await refreshAuth(auth);
+  let profile=null;
+  try{const doc=await firestoreDoc("profiles/"+encodeURIComponent(auth.uid),auth.idToken);profile={};for(const[k,v]of Object.entries(doc.fields||{}))profile[k]=fieldValue(v)}catch(e){}
+  let priv=null,note="";
+  try{const doc=await firestoreDoc("accountPrivate98/"+encodeURIComponent(auth.uid),auth.idToken);priv={};for(const[k,v]of Object.entries(doc.fields||{}))priv[k]=fieldValue(v)}
+  catch(e){note=e.status===403?"Account security details could not be read yet (Firestore rules may still need the security update published), so 2FA could not be checked in this launcher.":"Account security details could not be checked right now."}
+  if(priv&&priv.totpEnabled&&priv.totpSecret&&sessionStorage.getItem("bloxPwa2fa")!=="ok"){
+    pendingAuth=auth;pendingProfile=profile;
+    $("#signedOut").classList.add("hidden");$("#signedIn").classList.add("hidden");$("#twoFactor").classList.remove("hidden");
+    pendingAuth._totpSecret=priv.totpSecret;return;
+  }
+  storageSet("bloxPwaAuth",auth);showSignedIn(auth,profile,note);
+}
+$("#loginForm").onsubmit=async e=>{
+  e.preventDefault();$("#loginError").textContent="";$("#loginBtn").disabled=true;$("#loginBtn").textContent="Signing in…";
+  try{
+    const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=${FIREBASE_API_KEY}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:$("#email").value.trim(),password:$("#password").value,returnSecureToken:true})});
+    const d=await r.json();
+    if(!r.ok)throw new Error(d.error&&d.error.message?d.error.message.replaceAll("_"," ").toLowerCase():"Sign-in failed.");
+    $("#password").value="";
+    await finishSignIn({idToken:d.idToken,refreshToken:d.refreshToken,uid:d.localId,email:d.email,displayName:d.displayName||"",expiresAt:Date.now()+Number(d.expiresIn||3600)*1000});
+  }catch(err){$("#loginError").textContent=err.message||"Sign-in failed."}
+  finally{$("#loginBtn").disabled=false;$("#loginBtn").textContent="Sign in"}
+};
+function base32Decode(s){
+  const chars="ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";let bits=0,value=0,out=[];
+  for(const c of s.toUpperCase().replace(/[^A-Z2-7]/g,"")){value=(value<<5)|chars.indexOf(c);bits+=5;if(bits>=8){out.push((value>>>(bits-8))&255);bits-=8}}
+  return new Uint8Array(out);
+}
+async function totpCode(secret,counter){
+  const key=await crypto.subtle.importKey("raw",base32Decode(secret),{name:"HMAC",hash:"SHA-1"},false,["sign"]);
+  const msg=new DataView(new ArrayBuffer(8));msg.setUint32(4,counter);
+  const sig=new Uint8Array(await crypto.subtle.sign("HMAC",key,msg.buffer));
+  const off=sig[sig.length-1]&15;
+  const code=((sig[off]&127)<<24)|((sig[off+1]&255)<<16)|((sig[off+2]&255)<<8)|(sig[off+3]&255);
+  return String(code%1000000).padStart(6,"0");
+}
+$("#totpForm").onsubmit=async e=>{
+  e.preventDefault();$("#totpError").textContent="";
+  try{
+    const entered=$("#totpCode").value.trim(),now=Math.floor(Date.now()/30000);
+    let ok=false;
+    for(const c of [now-1,now,now+1]) if(await totpCode(pendingAuth._totpSecret,c)===entered) ok=true;
+    if(!ok)throw new Error("That code did not match. Try the newest code in your authenticator app.");
+    sessionStorage.setItem("bloxPwa2fa","ok");
+    const auth={...pendingAuth};delete auth._totpSecret;
+    storageSet("bloxPwaAuth",auth);showSignedIn(auth,pendingProfile,"");
+  }catch(err){$("#totpError").textContent=err.message}
+};
+$("#signOutBtn").onclick=()=>{try{localStorage.removeItem("bloxPwaAuth");sessionStorage.removeItem("bloxPwa2fa")}catch(e){}$("#signedIn").classList.add("hidden");$("#signedOut").classList.remove("hidden")};
+(async()=>{const auth=storageGet("bloxPwaAuth",null);if(auth&&auth.uid){try{await finishSignIn(auth)}catch(e){try{localStorage.removeItem("bloxPwaAuth")}catch(_){}}}})();
+
+if("serviceWorker" in navigator && location.protocol.startsWith("http")){
+  window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
