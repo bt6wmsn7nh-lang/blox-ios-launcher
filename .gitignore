@@ -1,0 +1,37 @@
+# macOS / Xcode
+.DS_Store
+*.xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+
+# CocoaPods
+Pods/
+Podfile.lock
+
+# Fastlane / Codemagic
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/
+fastlane/test_output/
+
+# Generated project file — regenerate with generate-pbxproj.py
+# (Keep the .pbxproj committed in the repo; this line is only a
+# reminder that it is generated, not hand-written.)
+# BloxLauncher.xcodeproj/project.pbxproj
+
+# Secrets — never commit these
+*.mobileprovision
+*.p12
+*.pem
+*.key
+*.certSigningRequest
+ExportOptions.plist

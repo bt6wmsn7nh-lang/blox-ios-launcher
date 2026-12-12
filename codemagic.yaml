@@ -1,0 +1,164 @@
+# Blox Launcher for iOS — Codemagic build configuration.
+#
+# There is no Mac in this project: the cloud build is Codemagic's
+# free tier (500 macOS M2 minutes/month — enough for a small app
+# like this, which builds in a few minutes). Two workflows:
+#
+#   ios-sideload  (PRIMARY — this is how Jeffery installs it)
+#     Builds an UNSIGNED .ipa. AltStore installs it on his iPhone
+#     and signs it there with his free Apple ID (7-day certs,
+#     refreshed through AltStore). No Apple Developer account, no
+#     certificates, no provisioning profiles, no secrets at all —
+#     that is the whole point of this workflow.
+#
+#   ios-appstore  (SECONDARY / FUTURE — not what he's doing now)
+#     Builds a signed archive and uploads it to App Store Connect.
+#     Needs a paid Apple Developer Program membership ($99/yr),
+#     an App ID, and Codemagic code-signing set up. The upload step
+#     is present but the workflow is NOT the default, and it fails
+#     fast with a clear message until the signing pieces exist.
+#
+# Xcode version: pinned to 27.2 (Codemagic made it the default on
+# Nov 29, 2026; Xcode 26.6 was the default in Sept 2026). BUMP
+# NOTE: Apple requires apps uploaded to the App Store from April
+# 2026 to be built with Xcode 26+ (iOS 26 SDK). If Codemagic
+# retires 27.2, bump the `xcode:` value to the newest stable and
+# re-run the sideload workflow first — it needs no credentials,
+# so it is the safe one to test a new Xcode with. The first step
+# of each workflow fails fast if the Xcode version is older than
+# 26, so a stale pin fails loudly instead of producing an .ipa
+# the Store would reject.
+#
+# No credentials in this file. Codemagic code-signing (App Store
+# workflow) is configured in the Codemagic web UI, never here.
+# See README.md for the full path, step by step.
+
+workflows:
+  ios-sideload:
+    name: Blox Launcher (Sideload — unsigned .ipa for AltStore)
+    max_build_duration: 20
+    environment:
+      xcode: 27.2
+      cocoapods: default
+    scripts:
+      - name: Fail fast if Xcode is too old for the App Store rule
+        script: |
+          XCODE_MAJOR=$(xcodebuild -version | head -1 | awk '{print $2}' | cut -d. -f1)
+          echo "Xcode major version: $XCODE_MAJOR"
+          if [ "$XCODE_MAJOR" -lt 26 ]; then
+            echo "ERROR: Xcode $XCODE_MAJOR is older than 26. Apple requires Xcode 26+ (iOS 26 SDK) for App Store uploads from April 2026. Bump the xcode: pin in codemagic.yaml."
+            exit 1
+          fi
+      - name: Build unsigned archive
+        script: |
+          # CODE_SIGNING_ALLOWED=NO + CODE_SIGNING_REQUIRED=NO is
+          # the unsigned-archive pattern: no Apple ID, no
+          # certificates, no provisioning profiles. The archive
+          # still contains a complete, runnable .app — AltStore
+          # signs it on install.
+          xcodebuild archive \
+            -workspace BloxLauncher.xcworkspace \
+            -scheme BloxLauncher \
+            -configuration Release \
+            -archivePath $CM_BUILD_DIR/BloxLauncher.xcarchive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO
+      - name: Package unsigned .ipa from the archive
+        script: |
+          APP_PATH=$(find $CM_BUILD_DIR/BloxLauncher.xcarchive/Products/Applications -maxdepth 1 -name "*.app" | head -1)
+          if [ -z "$APP_PATH" ]; then
+            echo "ERROR: no .app found in the archive"
+            exit 1
+          fi
+          echo "Found app: $APP_PATH"
+          mkdir -p $CM_BUILD_DIR/Payload
+          cp -r "$APP_PATH" $CM_BUILD_DIR/Payload/
+          cd $CM_BUILD_DIR
+          zip -r BloxLauncher-unsigned.ipa Payload/
+          ls -lh BloxLauncher-unsigned.ipa
+    artifacts:
+      - BloxLauncher-unsigned.ipa
+    publishing:
+      # Nothing to publish: the .ipa is downloaded from the
+      # Codemagic build page and installed with AltStore.
+      # (No email, no Slack, no secrets.)
+
+  ios-appstore:
+    name: Blox Launcher (App Store — signed, TestFlight / Store)
+    max_build_duration: 30
+    environment:
+      xcode: 27.2
+      cocoapods: default
+    scripts:
+      - name: Fail fast if Xcode is too old for the App Store rule
+        script: |
+          XCODE_MAJOR=$(xcodebuild -version | head -1 | awk '{print $2}' | cut -d. -f1)
+          echo "Xcode major version: $XCODE_MAJOR"
+          if [ "$XCODE_MAJOR" -lt 26 ]; then
+            echo "ERROR: Xcode $XCODE_MAJOR is older than 26. Apple requires Xcode 26+ (iOS 26 SDK) for App Store uploads from April 2026. Bump the xcode: pin in codemagic.yaml."
+            exit 1
+          fi
+      - name: Check App Store signing is set up
+        script: |
+          # The App Store workflow needs, all configured in the
+          # Codemagic web UI (not in this file):
+          #   1. A paid Apple Developer Program membership ($99/yr).
+          #   2. An App ID for com.blox.launcher (or the bundle ID
+          #      you actually registered).
+          #   3. Codemagic code signing: either the automatic
+          #      "iOS code signing" with an App Store Connect API
+          #      key, or a manually uploaded distribution
+          #      certificate + provisioning profile.
+          # Until those exist, this step stops the build with a
+          # clear message instead of failing deep inside xcodebuild.
+          if [ -z "$CM_CERTIFICATE" ] && [ -z "$APP_STORE_CONNECT_ISSUER_ID" ]; then
+            echo "ERROR: App Store signing is not set up yet."
+            echo "This workflow is the FUTURE App Store path. For now, run the ios-sideload workflow instead — it needs no Apple Developer account and produces the unsigned .ipa AltStore installs."
+            echo "To set this up later: pay for the Apple Developer Program ($99/yr), create the App ID, and add code signing in the Codemagic web UI. See README.md."
+            exit 1
+          fi
+      - name: Build signed archive
+        script: |
+          xcodebuild archive \
+            -workspace BloxLauncher.xcworkspace \
+            -scheme BloxLauncher \
+            -configuration Release \
+            -archivePath $CM_BUILD_DIR/BloxLauncher.xcarchive
+      - name: Export signed .ipa for the App Store
+        script: |
+          # The export options plist must match the App ID /
+          # provisioning profile set up in Codemagic. The default
+          # below is the standard app-store export; adjust the
+          # team ID if Codemagic asks for it.
+          cat > $CM_BUILD_DIR/ExportOptions.plist << 'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>method</key>
+              <string>app-store-connect</string>
+              <key>destination</key>
+              <string>upload</string>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath $CM_BUILD_DIR/BloxLauncher.xcarchive \
+            -exportOptionsPlist $CM_BUILD_DIR/ExportOptions.plist \
+            -exportPath $CM_BUILD_DIR/export
+    artifacts:
+      - export/*.ipa
+    publishing:
+      app_store_connect:
+        # Uploads the signed .ipa to App Store Connect for
+        # TestFlight. Requires the App Store Connect API key to be
+        # configured in Codemagic (web UI). The api_key variable
+        # names below are Codemagic's standard ones.
+        api_key: $APP_STORE_CONNECT_API_KEY
+        key_id: $APP_STORE_CONNECT_KEY_ID
+        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
+        submit_to_testflight: true
+        # submit_to_app_store: false   # ← flip this on only when
+        #   the TestFlight build is tested and the listing is ready.
+        #   Submitting to the Store is a separate, deliberate step.
